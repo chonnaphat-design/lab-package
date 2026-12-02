@@ -56,10 +56,12 @@ The list should hold only `package/dist/**`, `package/README.md` and `package/pa
 Publish it under the `beta` tag:
 
 ```bash
-npm publish beta/chonny_iamsrithong-lab-package-1.0.1-beta.42.tgz --tag beta
+npm publish ./beta/chonny_iamsrithong-lab-package-1.0.1-beta.42.tgz --tag beta
 ```
 
-`--tag beta` is what keeps the prerelease off `latest`. Always pass it: npm 11 refuses a prerelease without `--tag`, but older npm versions publish it as `latest`. npm asks for a one-time password if your account uses 2FA.
+Keep the `./`. Without it, npm reads `beta/<file>.tgz` as a GitHub repository named `beta/<file>` and fails with "Repository not found".
+
+`--tag beta` is what keeps the prerelease off `latest`. Always pass it: npm 11 refuses a prerelease without `--tag`, but older npm versions publish it as `latest`. Log in first with `npm login` (`npm whoami` shows who you are); npm asks for a one-time password if your account uses 2FA.
 
 ## 4. Install the beta
 
