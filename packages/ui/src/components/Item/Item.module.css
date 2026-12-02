@@ -1,0 +1,150 @@
+@reference "../../styles/reference.css";
+
+/* Keep Tailwind's layer order even if this file loads before globals.css. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* ---- group ---- */
+
+  /*
+   * shadcn used has-data-[size=sm] / has-data-[size=xs], which also matches a
+   * Button size="sm" in an Item's actions and shrank the gap between md Items.
+   * Key the gap on the Items' own size instead.
+   */
+  .group {
+    @apply flex w-full flex-col gap-4;
+    @apply has-[[data-slot=item][data-size=sm]]:gap-2.5 has-[[data-slot=item][data-size=xs]]:gap-2;
+  }
+
+  /*
+   * shadcn's Separator, inlined: the package has no Separator component.
+   * Base UI sets data-orientation.
+   */
+  .separator {
+    @apply my-2 shrink-0 bg-border;
+    @apply data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full;
+    @apply data-[orientation=vertical]:w-px data-[orientation=vertical]:self-stretch;
+  }
+
+  /* ---- item ---- */
+
+  .root {
+    @apply flex w-full flex-wrap items-center rounded-2xl border text-sm transition-colors duration-100 outline-none;
+    /* A link Item (render={<a />}) highlights on hover. */
+    @apply [a]:hover:bg-muted;
+  }
+
+  /* ---- variant ---- */
+
+  .root[data-variant="default"] {
+    @apply border-transparent;
+  }
+
+  .root[data-variant="outline"] {
+    @apply border-border;
+  }
+
+  .root[data-variant="muted"] {
+    @apply border-transparent bg-muted/50;
+  }
+
+  /*
+   * Shared focus ring. It comes after the variants, which have the same
+   * specificity, so the outline variant's border can't hide the focus border.
+   */
+  .root:focus-visible {
+    @apply border-ring ring-[3px] ring-ring/50;
+  }
+
+  /* ---- size ---- */
+
+  .root[data-size="md"] {
+    @apply gap-3.5 px-4 py-3.5;
+  }
+
+  .root[data-size="sm"] {
+    @apply gap-3.5 px-3.5 py-3;
+  }
+
+  /* shadcn also removed the padding inside a dropdown menu; the package has no DropdownMenu yet. */
+  .root[data-size="xs"] {
+    @apply gap-2.5 px-3 py-2.5;
+  }
+
+  /* ---- media ---- */
+
+  .media {
+    @apply flex shrink-0 items-center justify-center gap-2 [&_svg]:pointer-events-none;
+  }
+
+  /* With a description, media lines up with the title instead of the middle. */
+  .root:has([data-slot="item-description"]) .media {
+    @apply self-start;
+  }
+
+  /*
+   * Icons (and other default media) sit 2px down, level with the title's first
+   * line. Images stay flush with the top: the Figma component, the design source
+   * of truth, does this. shadcn nudged images down too.
+   */
+  .root:has([data-slot="item-description"]) .media:not([data-variant="image"]) {
+    @apply translate-y-0.5;
+  }
+
+  .media[data-variant="icon"] {
+    @apply [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .media[data-variant="image"] {
+    @apply size-10 overflow-hidden rounded-lg [&_img]:size-full [&_img]:object-cover;
+  }
+
+  .root[data-size="sm"] .media[data-variant="image"] {
+    @apply size-8;
+  }
+
+  .root[data-size="xs"] .media[data-variant="image"] {
+    @apply size-6 rounded-md;
+  }
+
+  /* ---- content ---- */
+
+  .content {
+    @apply flex flex-1 flex-col gap-1 [&+[data-slot=item-content]]:flex-none;
+  }
+
+  .root[data-size="xs"] .content {
+    @apply gap-0.5;
+  }
+
+  /*
+   * One line, cut with an ellipsis. shadcn also set flex, items-center and
+   * gap-2, but display: flex overrides line-clamp's display, so long titles
+   * wrapped instead. A badge inside sits inline after the text.
+   * shadcn's leading-snug (19.25px) is dropped for text-sm's own 20px line,
+   * which the Figma component uses.
+   */
+  .title {
+    @apply line-clamp-1 w-fit text-sm font-medium underline-offset-4;
+  }
+
+  /*
+   * shadcn turned links in the description lime (--primary) on hover, which is
+   * 1.5:1 on white. --link is the package's text colour for links.
+   */
+  .description {
+    @apply line-clamp-2 text-left text-sm font-normal text-muted-foreground;
+    @apply [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-link;
+  }
+
+  /* ---- actions, header and footer ---- */
+
+  .actions {
+    @apply flex items-center gap-2;
+  }
+
+  .header,
+  .footer {
+    @apply flex basis-full items-center justify-between gap-2;
+  }
+}
