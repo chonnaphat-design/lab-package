@@ -115,6 +115,7 @@ Everything is imported from the package root, `@chonny_iamsrithong/lab-package`.
 | Input         | `Input`                                                                                                                                                                                          | `dist/docs/Input.md`       |
 | InputGroup    | `InputGroup`, `InputGroupAddon`, `InputGroupButton`, `InputGroupText`, `InputGroupInput`, `InputGroupTextarea`                                                                                   | `dist/docs/InputGroup.md`  |
 | InputOTP      | `InputOTP`, `InputOTPGroup`, `InputOTPSlot`, `InputOTPSeparator`                                                                                                                                 | `dist/docs/InputOTP.md`    |
+| Item          | `Item`, `ItemGroup`, `ItemSeparator`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemHeader`, `ItemFooter`                                                      | `dist/docs/Item.md`        |
 | Table         | `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`                                                                                         | `dist/docs/Table.md`       |
 | Textarea      | `Textarea`                                                                                                                                                                                       | `dist/docs/Textarea.md`    |
 
@@ -122,7 +123,7 @@ Prop types are exported alongside the components, for example `ButtonProps`, `Bu
 
 ### Server components
 
-`AlertDialog`, `Attachment`, `Avatar`, `Chart`, `Checkbox`, `Dialog`, `InputGroup`, `InputOTP` and `Table` ship with `"use client"`. `Accordion`, `Badge`, `Button`, `Card`, `Input` and `Textarea` have no directive, matching their source. Any component can render from a Server Component; passing event handlers or controlled state (`open` + `onOpenChange`, `value` + `onValueChange`) needs a file that starts with `"use client"`.
+`AlertDialog`, `Attachment`, `Avatar`, `Chart`, `Checkbox`, `Dialog`, `InputGroup`, `InputOTP` and `Table` ship with `"use client"`. `Accordion`, `Badge`, `Button`, `Card`, `Input`, `Item` and `Textarea` have no directive, matching their source. Any component can render from a Server Component; passing event handlers or controlled state (`open` + `onOpenChange`, `value` + `onValueChange`) needs a file that starts with `"use client"`.
 
 ## Develop
 
